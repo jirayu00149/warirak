@@ -21,10 +21,16 @@ cd "$KIT/frontend/assets/models"
 [ -f warirak-yolo26n-public-v4_ncnn_model/model.ncnn.bin ] || { echo "ERROR: NCNN model not found after unzip"; exit 1; }
 
 echo "== 3/6 Python environment (first time takes 10-20 minutes on a Pi)"
+FREE_MB=$(df -Pm "$HOME" | awk 'NR==2{print $4}')
+echo "free space in home: ${FREE_MB} MB"
+[ "$FREE_MB" -ge 3000 ] || { echo "ERROR: need at least 3000 MB free on the SD card (have ${FREE_MB} MB). Free space or use a bigger card, then run again."; df -h / /tmp; exit 1; }
+export TMPDIR="$HOME/.cache/warirak-pip-tmp"; mkdir -p "$TMPDIR"   # /tmp is a small RAM disk on new Pi OS
+export PIP_NO_CACHE_DIR=1
 [ -x "$KIT/.venv/bin/python" ] || python3 -m venv "$KIT/.venv"
 "$KIT/.venv/bin/python" -m pip install -q --upgrade pip
 "$KIT/.venv/bin/python" -m pip install -q -r "$KIT/hardware/pi/requirements.txt"
 "$KIT/.venv/bin/python" -c 'import cv2, ncnn, ultralytics; print("AI dependencies OK")'
+rm -rf "$TMPDIR"
 
 echo "== 4/6 camera sender files -> $MON"
 mkdir -p "$MON"
