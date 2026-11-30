@@ -1,4 +1,5 @@
 pyserial==3.5
+websocket-client==1.8.0
 ultralytics==8.4.190
 ncnn==1.0.20261020
 numpy>=1.24,<2; python_version < '3.13'
