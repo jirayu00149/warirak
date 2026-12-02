@@ -145,5 +145,5 @@ with open('Warirak_CTRL_v3_BOM.csv', 'w', newline='') as fh:
 with open('Warirak_CTRL_v3_CPL.csv', 'w', newline='') as fh:
     w = csv.writer(fh); w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
     for ref, val, fp, lcsc, x, y, rot in parts: w.writerow([ref, f'{x:.3f}mm', f'{H - y:.3f}mm', 'Top', rot])
-assert len({p[0] for p in parts}) == len(parts) == 23, len(parts)
+assert len({p[0] for p in parts}) == len(parts) == 31, len(parts)
 print('BOM/CPL parts:', len(parts))

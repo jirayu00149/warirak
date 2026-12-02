@@ -1,7 +1,7 @@
 """Warirak CTRL v3 (Rev P): ESP32-S3-DevKitC-1 carrier. Placement by hand, routing by grid maze router (route.py).
 Coords mm, origin top-left, y down."""
 import math, os, zipfile
-NAME, TITLE = 'Warirak_CTRL_v3', 'WARIRAK CTRL v3 ESP32-S3'
+NAME, TITLE = 'Warirak_CTRL_v3', 'WARIRAK CTRL v3.1 ESP32-S3 2S'
 G0 = 0.635
 W, H = 100.33, 71.12
 CLR_POUR = 0.30
@@ -40,9 +40,9 @@ def res(ref, x, y, n1, n2, val, vertical=False, lab=None):
 # ---------------- ESP32-S3-DevKitC-1, 2x22, slots fit 22.86 and 25.40 mm row spacing, USB end overhangs bottom edge
 JL = ['3V3','3V3','RST','4','5','6','7','15','16','17','18','8','3','46','9','10','11','12','13','14','5V','GND']
 JR = ['GND','TX','RX','1','2','42','41','40','39','38','37','36','35','0','45','48','47','21','20','19','GND','GND']
-LN = {0:'3V3',1:'3V3',3:'G4',4:'G5',5:'G6',6:'G7',7:'ARM',8:'G16',9:'G17',10:'ELRS_RX',11:'SDA',14:'SCL',
+LN = {0:'3V3',1:'3V3',3:'G4',4:'G5',5:'G6',6:'G7',7:'ARM',8:'G16',9:'G17',10:'ELRS_RX',11:'SDA',12:'SOL_SENSE',14:'SCL',
       15:'NTC',16:'LEAK',17:'G12',18:'G13',19:'ESTOP',20:'5V_ESP',21:'GND'}
-RN = {0:'GND',3:'IS_L',4:'IS_R',16:'ECHO',17:'TRIG',20:'GND',21:'GND'}
+RN = {0:'GND',3:'IS_L',4:'IS_R',5:'G42',6:'G41',16:'ECHO',17:'TRIG',20:'GND',21:'GND'}
 XL, XR, Y0 = 38.1, 62.23, 13.97
 ey = lambda i: Y0 + 2.54 * i
 for i in range(22):
@@ -57,9 +57,8 @@ text('USB', 50.165, 69.6, 1.0, 'c')
 LBL8 = ['RPWM','LPWM','R_EN','L_EN','R_IS','L_IS','VCC','GND']
 header('J1', 5.08, 10.16, ['L_RPWM','L_LPWM','ARM','ARM','IS_L','IS_L','3V3','GND'], LBL8)
 header('J2', 5.08, 33.02, ['R_RPWM','R_LPWM','ARM','ARM','IS_R','IS_R','3V3','GND'], LBL8)
-header('J3', 5.08, 53.34, ['BELT','GND'], ['PWM','GND']); header('J4', 5.08, 59.69, ['PUMP','GND'], ['PWM','GND'])
+header('J3', 5.08, 53.34, ['BELT','GND'], ['J3 BELT PWM','GND']); header('J4', 5.08, 59.69, ['PUMP','GND'], ['J4 PUMP PWM','GND'])
 text('J1 BTS7960 LEFT', 1.3, 8.0, 0.85); text('J2 BTS7960 RIGHT', 1.3, 30.9, 0.85)
-text('J3 BELT D4184', 13.0, 54.6, 0.75); text('J4 PUMP D4184', 13.0, 60.95, 0.75)
 
 # ---------------- top edge (clear of the module antenna)
 header('J5', 12.7, 5.08, ['5V_IN','GND','ELRS_RX'], ['5V','G','TX'], dx=2.54, dy=0, side='d')
@@ -73,11 +72,11 @@ header('J9', 95.25, 10.16, ['5V_IN','TRIG','ECHO_RAW','GND'], ['5V','TR','EC','G
 header('J10', 95.25, 22.86, ['NTC','GND'], ['NTC','G'], side='l')
 header('J11', 95.25, 30.48, ['3V3','LEAK','GND'], ['3V3','SIG','G'], side='l')
 header('J12', 95.25, 40.64, ['MBUS','GND'], ['MBUS','G'], side='l')
-header('J13', 92.71, 50.8, ['12V','GND','5V_IN'], ['12V','GND','5V'], dy=5.08, side='l', big=True)
+header('J13', 92.71, 50.8, ['12V','GND','5V_IN'], ['BAT+','GND','5V'], dy=5.08, side='l', big=True)
 text('J9 SONAR', 99.0, 8.0, 0.8, 'r'); text('J10 NTC BATT', 99.0, 20.75, 0.8, 'r'); text('J11 LEAK', 99.0, 28.4, 0.8, 'r')
 text('J12 E-STOP SENSE', 99.0, 38.55, 0.75, 'r'); text('J13 POWER IN', 99.0, 47.6, 0.8, 'r')
 # bottom-left: siren terminal
-header('J14', 15.24, 66.675, ['12V','SIREN_N'], ['+12V','SIREN-'], dx=5.08, dy=0, side='u', big=True)
+header('J14', 15.24, 66.675, ['12V','SIREN_N'], ['BAT+','SIREN-'], dx=5.08, dy=0, side='u', big=True)
 text('J14 SIREN', 26.0, 66.675, 0.8)
 
 # ---------------- passives on the ESP escape rows (pad2 faces the ESP)
@@ -96,7 +95,7 @@ text('R8 R9 1k IS', 70.0, ey(3.5), 0.7)
 res('R10', 67.31, ey(16), 'ECHO', 'ECHO_RAW', '1k'); res('R11', 67.31, ey(15), 'ECHO', 'GND', '2k')
 text('R10 1k R11 2k', 70.0, ey(15.5), 0.7)
 res('R14', 27.94, ey(17), 'GND', 'SIREN_G', '10k', lab=(27.94, ey(17) - 1.6))
-res('R17', 88.9, 40.64, 'ESTOP', 'MBUS', '10k', lab=(88.9, 43.0))
+res('R17', 88.9, 40.64, 'ESTOP', 'MBUS', '10k', lab=None); text('R17 10k', 86.6, 40.64, 0.7, 'r')
 # Q1 AO3400A SOT-23 (KiCad orientation): 1=G 2=S 3=D
 qx, qy = 22.225, ey(17) + 0.0
 pad('Q1', 1, qx - 1.1, qy - 0.95, 'SIREN_G', shape='R', w=1.325, h=0.8, smd=True)
@@ -114,7 +113,32 @@ sma('D2', 31.75, ey(20), '5V_ESP', '5V_IN', True); text('D2', 27.4, ey(20), 0.8,
 r0805('C1', 86.36, 60.96, '5V_IN', 'GND', '10uF 25V', 'C15850'); text('C1', 86.36, 62.7, 0.7, 'c')
 r0805('C2', 86.36, 50.8, '12V', 'GND', '10uF 25V', 'C15850'); text('C2', 86.36, 52.5, 0.7, 'c')
 
-text(TITLE, 50.165, 3.0, 1.1, 'c'); text('Thaksin Univ. 2026 Rev P', 50.165, 5.0, 0.8, 'c')
+# ---------------- v3.1: grow the board 12.7 mm at the top for lights + solar sense (USB end stays on the bottom edge)
+DY = 12.7; H += DY
+for p in pads: p['y'] += DY
+texts[:] = [(s, x, y + DY, h, a) for s, x, y, h, a in texts]
+silk[:] = [(k, tuple((x, y + DY) for x, y in d)) for k, d in silk]
+parts[:] = [(r, v, f, l, x, y + DY, rot) for r, v, f, l, x, y, rot in parts]
+eY = lambda i: ey(i) + DY
 for x, y in [(3.5, 3.5), (W - 3.5, 3.5), (3.5, H - 3.5), (W - 3.5, H - 3.5)]: npth.append((x, y, 3.2))
+text(TITLE, 44.0, 3.6, 1.1, 'c'); text('Thaksin Univ. 2026 Rev P', 44.0, 5.6, 0.8, 'c')
+# lights: low-side AO3400, + side is the battery (net 12V = BAT+)
+header('J15', 66.04, 7.62, ['12V','HEAD_N'], ['BAT+','LED-'], dx=5.08, dy=0, side='d', big=True)
+header('J16', 81.28, 7.62, ['12V','NAV_N'], ['BAT+','LED-'], dx=5.08, dy=0, side='d', big=True)
+text('J15 HEADLIGHT', 68.58, 3.6, 0.75, 'c'); text('J16 NAV LIGHTS', 83.82, 3.6, 0.75, 'c')
+def sot(ref, x, y, g, d):
+    pad(ref, 1, x - 1.1, y - 0.95, g, shape='R', w=1.325, h=0.8, smd=True)
+    pad(ref, 2, x - 1.1, y + 0.95, 'GND', shape='R', w=1.325, h=0.8, smd=True)
+    pad(ref, 3, x + 1.1, y, d, shape='R', w=1.325, h=0.8, smd=True)
+    parts.append((ref, 'AO3400A', 'SOT-23', 'C20917', x, y, 0)); text(ref, x - 3.0, y, 0.75, 'r')
+sot('Q2', 73.66, 12.7, 'HEAD_G', 'HEAD_N'); sot('Q3', 88.9, 12.7, 'NAV_G', 'NAV_N')
+res('R21', 67.31, eY(5), 'G42', 'HEAD_G', '100R'); res('R22', 67.31, eY(6), 'G41', 'NAV_G', '100R')
+res('R23', 77.47, 12.7, 'HEAD_G', 'GND', '10k'); res('R24', 92.71, 12.7, 'NAV_G', 'GND', '10k')
+text('R21 R22 100R', 70.0, eY(5.5), 0.7)
+# solar panel voltage -> GPIO3 (10k/1k: 22 V Voc -> 2.0 V). Dark panel = night.
+header('J17', 15.24, 7.62, ['SOLAR_V', 'GND'], ['SOL+', 'G'], dx=2.54, dy=0, side='d')
+text('J17 SOLAR SENSE', 19.5, 7.62, 0.75)
+res('R19', RX, eY(12), 'SOLAR_V', 'SOL_SENSE', '10k'); res('R20', RX, eY(13), 'GND', 'SOL_SENSE', '1k')
+text('R19 10k R20 1k', 28.5, eY(12.5), 0.7, 'r')
 
 if os.path.exists('routes.py'): exec(open('routes.py').read())
