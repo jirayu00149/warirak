@@ -1,0 +1,82 @@
+/* Dashboard UI: soft glass cards, slim icon rail, staggered entrance. Loaded last on /monitor; restyles only, no markup contract changes. */
+:root{--d-bg:#eef0ec;--d-ink:#1b1e1a;--d-muted:#6b7068;--d-card:rgba(255,255,255,.74);--d-line:rgba(255,255,255,.9);--d-accent:#2f6b4f;--d-r:24px;
+ --d-shadow:0 1px 2px rgba(20,30,20,.04),0 14px 36px rgba(30,45,35,.07);--d-ease:cubic-bezier(.2,.8,.2,1)}
+body.warirak-workspace{background:radial-gradient(900px 520px at 85% -10%,rgba(120,170,130,.18),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(150,190,170,.16),transparent 60%),var(--d-bg);color:var(--d-ink);font-family:"Noto Sans Thai",system-ui,sans-serif}
+
+/* intro glow, like the reference splash */
+body.warirak-workspace::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:radial-gradient(260px 260px at 50% 45%,rgba(160,200,150,.55),transparent 70%),#2b3a2c;animation:d-intro 1.1s var(--d-ease) .15s forwards}
+@keyframes d-intro{to{opacity:0;visibility:hidden}}
+
+/* slim icon rail */
+.warirak-workspace .portal-header{position:fixed;inset:16px auto 16px 16px;width:72px;height:auto;flex-direction:column;justify-content:flex-start;align-items:center;gap:22px;padding:18px 0;border-radius:28px;overflow:visible;background:var(--d-card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--d-line);box-shadow:var(--d-shadow);z-index:20}
+.warirak-workspace .portal-brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.warirak-workspace .portal-header nav{display:flex;flex-direction:column;gap:10px;margin:0;overflow:visible}
+.warirak-workspace .portal-header nav a,.warirak-workspace .portal-account a{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;font-size:0;color:var(--d-muted);background:transparent;transition:background .25s var(--d-ease),color .25s,transform .2s var(--d-ease)}
+.warirak-workspace .portal-header nav a::before,.warirak-workspace .portal-account a::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.warirak-workspace .portal-header nav a:hover,.warirak-workspace .portal-account a:hover{background:rgba(0,0,0,.05);color:var(--d-ink);transform:scale(1.06)}
+.warirak-workspace .portal-header nav a.active{background:var(--d-ink);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.warirak-workspace .portal-header nav a::after,.warirak-workspace .portal-account a::after{content:attr(data-label);position:absolute;left:56px;right:auto;bottom:auto;height:auto;white-space:nowrap;font-size:13px;padding:5px 10px;border-radius:10px;background:var(--d-ink);color:#fff;opacity:0;transform:translateX(-4px);pointer-events:none;transition:.2s var(--d-ease)}
+.warirak-workspace .portal-header nav a:hover::after,.warirak-workspace .portal-header nav a:focus-visible::after,.warirak-workspace .portal-account a:hover::after{opacity:1;transform:none}
+[data-user-nav="monitor"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E")}
+[data-user-nav="reports"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 20h16M7 16v-5M12 16V6M17 16v-8'/%3E%3C/svg%3E")}
+.portal-header nav a[href="/demo"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M10 8.5v7l6-3.5z'/%3E%3C/svg%3E")}
+#admin-entry,#admin-login{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E")}
+.warirak-workspace .portal-account{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
+.warirak-workspace .portal-account #user-name{display:none}
+.warirak-workspace .portal-account .role-label{font-size:10px;padding:3px 7px;border-radius:99px;background:rgba(0,0,0,.05);color:var(--d-muted);text-align:center;max-width:64px}
+
+/* content area */
+.warirak-workspace .portal-main,.warirak-workspace footer{margin-left:104px}
+.warirak-workspace .portal-breadcrumb{font-size:12px;opacity:.6}
+.warirak-workspace .portal-heading h1{font-size:clamp(28px,3.2vw,38px);font-weight:500;letter-spacing:-.01em;color:var(--d-ink)}
+.warirak-workspace .portal-heading p{color:var(--d-muted)}
+
+/* glass cards */
+.warirak-workspace :is(.camera-card,.boat-today,.overview-stat,.pi-panel,.report-card,.boat-selector,.report-filter-bar,.access-panel){background:var(--d-card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--d-line);border-radius:var(--d-r);box-shadow:var(--d-shadow);transition:transform .35s var(--d-ease),box-shadow .35s var(--d-ease)}
+.warirak-workspace :is(.overview-stat,.report-card,.boat-today):hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,30,20,.05),0 22px 44px rgba(30,45,35,.1)}
+.warirak-workspace .camera-card{overflow:hidden}
+.warirak-workspace .live-camera{border-radius:18px;overflow:hidden;margin:0 12px}
+
+/* stat cards: icon chip + big number */
+.warirak-workspace .overview-stat{position:relative;padding:20px 22px 20px 72px}
+.warirak-workspace .overview-stat::before{content:"";position:absolute;left:20px;top:20px;width:38px;height:38px;border-radius:50%;background:rgba(47,107,79,.1) var(--i) center/18px no-repeat}
+.warirak-workspace .overview-stat:nth-child(1){--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6b4f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 7h14l-1.5 13h-11z'/%3E%3Cpath d='M9 7V5h6v2'/%3E%3C/svg%3E")}
+.warirak-workspace .overview-stat:nth-child(2){--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6b4f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 2h4v3l2 3v13H8V8l2-3z'/%3E%3C/svg%3E")}
+.warirak-workspace .overview-stat:nth-child(3){--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6b4f' stroke-width='2'%3E%3Cellipse cx='12' cy='9' rx='7' ry='3'/%3E%3Cpath d='M5 9v6c0 1.7 3.1 3 7 3s7-1.3 7-3V9'/%3E%3C/svg%3E")}
+.warirak-workspace :is(.overview-stat,.report-stats) strong{font-weight:500;letter-spacing:-.02em}
+
+/* buttons and inputs: pill shapes */
+.warirak-workspace :is(.portal-button,button,select,input){border-radius:999px}
+.warirak-workspace .portal-button.primary{background:var(--d-ink);border-color:var(--d-ink);color:#fff}
+
+/* staggered entrance; replays whenever a page section is unhidden */
+@keyframes d-rise{from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.warirak-workspace :is(.portal-heading,.camera-card,.boat-today,.overview-stat,.pi-panel,.report-card,.report-filter-bar){animation:d-rise .7s var(--d-ease) both}
+.warirak-workspace .portal-heading{animation-delay:.9s}
+.warirak-workspace .camera-card{animation-delay:1s}
+.warirak-workspace .boat-today{animation-delay:1.08s}
+.warirak-workspace .overview-stat:nth-child(1){animation-delay:1.16s}
+.warirak-workspace .overview-stat:nth-child(2){animation-delay:1.22s}
+.warirak-workspace .overview-stat:nth-child(3){animation-delay:1.28s}
+.warirak-workspace .pi-panel{animation-delay:1.34s}
+.warirak-workspace #user-reports :is(.portal-heading,.report-filter-bar,.report-card){animation-delay:0s}
+.warirak-workspace #user-reports .report-filter-bar{animation-delay:.06s}
+.warirak-workspace #user-reports .report-card{animation-delay:.12s}
+.warirak-workspace #user-reports .history-card{animation-delay:.2s}
+.warirak-workspace .portal-header{animation:d-rail .8s var(--d-ease) .75s both}
+@keyframes d-rail{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+
+/* phone: rail becomes a bottom bar */
+@media (max-width:760px){
+ .warirak-workspace .portal-header{position:fixed;inset:auto 12px 12px 12px;width:auto;height:64px;min-height:0;flex-direction:row;flex-wrap:nowrap;justify-content:space-around;padding:0 10px}
+ .warirak-workspace .portal-header nav{flex-direction:row;order:0;width:auto;height:auto;margin:0}
+ .warirak-workspace .portal-brand img{width:36px;height:36px}
+ .warirak-workspace .portal-account{margin:0;flex-direction:row}
+ .warirak-workspace .portal-account .role-label{display:none}
+ .warirak-workspace .portal-header nav a::after,.warirak-workspace .portal-account a::after{display:none}
+ .warirak-workspace .portal-main,.warirak-workspace footer{margin-left:0;padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+ body.warirak-workspace::before{animation-duration:.01s;animation-delay:0s}
+ .warirak-workspace *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}
+}
