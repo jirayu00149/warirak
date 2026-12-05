@@ -80,3 +80,5 @@ body.warirak-workspace::before{content:"";position:fixed;inset:0;z-index:100;poi
  body.warirak-workspace::before{animation-duration:.01s;animation-delay:0s}
  .warirak-workspace *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}
 }
+/* the theme styles these links by id, so match that specificity to keep them icon-only */
+.warirak-workspace .portal-account :is(#admin-entry,#admin-login){font-size:0;margin:0;padding:0;width:44px;height:44px;color:var(--d-muted);text-decoration:none}
